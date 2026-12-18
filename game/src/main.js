@@ -1,7 +1,10 @@
 // Ember Duel entry point: wires screens, input and the duel loop.
 // A tiny WebAudio synth gives cards weight without audio files.
 import { newDuel, playCard, endTurn } from './duel.js';
-import { showScreen, render, renderEnd, shakeHud } from './render.js';
+import { showScreen, render, renderEnd, shakeHud, renderShowcase } from './render.js';
+import { cardById } from './cards.js';
+
+renderShowcase();
 
 let state = null;
 let audio = null;
@@ -74,7 +77,15 @@ const shot = new URLSearchParams(location.search).get('shot');
 if (shot === 'table' || shot === 'win' || shot === 'lose') {
   state = newDuel();
   if (shot === 'table') {
-    playCard(state, state.hand.findIndex(c => c.suit === 'fire'));
+    // Pose a rich mid-duel moment: burn ticking, shield up, Kindle live.
+    state.turn = 4;
+    state.foe.hp = 31; state.foe.burn = 3; state.foe.shield = 9;
+    state.hero.hp = 34; state.hero.shield = 7;
+    state.hand = ['inferno', 'frost-wall', 'phoenix', 'star-surge', 'meteor'].map(cardById);
+    state.playedThisTurn = ['cinder-brand', 'ember-jab'].map(cardById);
+    state.fireChain = 2; state.sparks = 3; state.foeHandSize = 4;
+    state.intent = { kind: 'attack', amount: 11, text: '❄ The Warden will strike for 11. Guard up!' };
+    state.log = 'Cinder Brand burns for 2. 🔥 Burn 3 — she smoulders each turn.';
     showScreen('table-screen');
     render(state, onPlayCard);
   } else {

@@ -18,7 +18,7 @@ export function shuffle(array) {
 export function newDuel() {
   const state = {
     hero: { hp: HERO_MAX_HP, maxHp: HERO_MAX_HP, shield: 0 },
-    foe: { hp: FOE_MAX_HP, maxHp: FOE_MAX_HP, shield: 0 },
+    foe: { hp: FOE_MAX_HP, maxHp: FOE_MAX_HP, shield: 0, burn: 0 },
     deck: shuffle(buildHeroDeck()),
     hand: [], discard: [], sparks: SPARKS_PER_TURN,
     turn: 1, phase: 'hero', fireChain: 0,
@@ -86,10 +86,11 @@ export function playCard(state, index) {
       state.stats.kindles++;
       notes.push('Kindle +2!');
     }
-    const dealt = dealDamage(state.foe, damage);
+    const dealt = card.pierce ? (state.foe.hp -= damage, damage) : dealDamage(state.foe, damage);
     state.stats.damageDealt += dealt;
-    notes.push(`${card.name} burns for ${dealt}.`);
+    notes.push(`${card.name} burns for ${dealt}${card.pierce ? ' through her shield' : ''}.`);
   }
+  if (card.burn) { state.foe.burn += card.burn; notes.push(`🔥 Burn ${state.foe.burn} — she smoulders each turn.`); }
   if (card.block) { state.hero.shield += card.block; notes.push(`Shield +${card.block}.`); }
   if (card.heal) {
     const healed = Math.min(card.heal, state.hero.maxHp - state.hero.hp);
@@ -107,6 +108,13 @@ export function playCard(state, index) {
 // End the hero turn; the Warden acts on her telegraphed intent.
 export function endTurn(state) {
   if (state.phase !== 'hero') return;
+  if (state.foe.burn > 0) {
+    state.foe.hp -= state.foe.burn;
+    state.stats.damageDealt += state.foe.burn;
+    state.log = `🔥 Burn ticks for ${state.foe.burn}!`;
+    state.foe.burn = Math.max(0, state.foe.burn - 1);
+    if (state.foe.hp <= 0) { state.phase = 'won'; return; }
+  }
   state.phase = 'foe';
   const intent = state.intent;
   if (intent.kind === 'attack') {
