@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Ember Duel — a card game of fire and frost</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app">
+  <section id="title-screen" class="screen">
+    <h1 class="logo">EMBER<span>DUEL</span></h1>
+    <p class="tagline">Fire against frost. Five cards, three sparks, one survivor.</p>
+    <div class="howto">
+      <p>🔥 <b>Strike</b> cards burn the Frost Warden. &nbsp;🛡 <b>Guard</b> cards block her reply.</p>
+      <p>💚 <b>Mend</b> restores life. &nbsp;✦ <b>Surge</b> draws cards and sparks. Chain two fire cards for <b>Kindle +2</b>.</p>
+    </div>
+    <button id="start-btn" class="big-btn">Begin the Duel</button>
+    <p class="hint">Mouse: click a card to play it · Keys 1–5 play cards · Space ends turn</p>
+  </section>
+
+  <section id="table-screen" class="screen hidden">
+    <header id="hud">
+      <div class="fighter" id="foe-hud">
+        <div class="avatar foe-avatar">❄</div>
+        <div>
+          <div class="name">Frost Warden</div>
+          <div class="hpbar"><div id="foe-hp-fill"></div><span id="foe-hp-text"></span></div>
+          <div class="shield" id="foe-shield"></div>
+        </div>
+      </div>
+      <div id="turn-banner">Your turn</div>
+      <div class="fighter" id="hero-hud">
+        <div>
+          <div class="name">Ember Knight</div>
+          <div class="hpbar"><div id="hero-hp-fill"></div><span id="hero-hp-text"></span></div>
+          <div class="shield" id="hero-shield"></div>
+        </div>
+        <div class="avatar hero-avatar">🔥</div>
+      </div>
+    </header>
+
+    <div id="foe-hand" class="hand foe"></div>
+    <div id="arena">
+      <div id="intent"></div>
+      <div id="played-zone"></div>
+      <div id="log"></div>
+    </div>
+    <div id="hero-hand" class="hand hero"></div>
+
+    <footer id="controls">
+      <div id="sparks" title="Sparks: energy to play cards"></div>
+      <div id="deck-info"></div>
+      <button id="end-turn-btn" class="big-btn small">End Turn ⏎</button>
+    </footer>
+  </section>
+
+  <section id="end-screen" class="screen hidden">
+    <h1 id="end-title">Victory</h1>
+    <p id="end-text"></p>
+    <div id="end-stats"></div>
+    <button id="again-btn" class="big-btn">Duel Again</button>
+  </section>
+</div>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
