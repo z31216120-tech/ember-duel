@@ -10,7 +10,7 @@ guard against her frost strike, mend, surge, and burn her down
 before the cold closes in.
 
 Play: open `game/index.html` in a desktop browser (no network
-needed). Click cards or press 1–5; Space ends the turn.
+needed). Click cards or press 1–5; Space ends the turn. Chain fire cards for Kindle bonus damage, and guard before her telegraphed heavy hits.
 
 ![bounty](https://make.fun/badge/best-card-game-20261218-0000.svg)
 ![rank](https://make.fun/badge/best-card-game-20261218-0000/z31216120-tech/ember-duel/rank.svg)
