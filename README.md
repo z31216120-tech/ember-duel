@@ -6,8 +6,11 @@ A card game of fire and frost, built for the make.fun bounty
 You are the Ember Knight. The Frost Warden telegraphs her next
 move — strike, guard, or drain — and you answer with five cards
 and three sparks a turn. Chain fire cards for Kindle bonuses,
-guard against her frost strike, mend, surge, and burn her down
-before the cold closes in.
+stack Burn that ticks every turn, pierce her shield with Meteor
+Fall, guard against her frost strike, mend, surge, and burn her
+down before the cold closes in. 18 original cards across four
+suits with common/rare/epic/legendary foil frames — INFERNO,
+Phoenix Bloom and SUPERNOVA are the finishers.
 
 Play: open `game/index.html` in a desktop browser (no network
 needed). Click cards or press 1–5; Space ends the turn. Chain fire cards for Kindle bonus damage, and guard before her telegraphed heavy hits.
