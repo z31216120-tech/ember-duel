@@ -6,24 +6,27 @@
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
+<div id="embers" aria-hidden="true"></div>
 <div id="app">
   <section id="title-screen" class="screen">
+    <div class="vs-strip"><span class="vs-foe">🧙‍♀️❄ FROST WARDEN</span><span class="vs-badge">VS</span><span class="vs-hero">EMBER KNIGHT 🔥🗡</span></div>
     <h1 class="logo">EMBER<span>DUEL</span></h1>
-    <p class="tagline">Fire against frost. Five cards, three sparks, one survivor.</p>
-    <div class="howto">
-      <p>🔥 <b>Strike</b> cards burn the Frost Warden. &nbsp;🛡 <b>Guard</b> cards block her reply.</p>
-      <p>💚 <b>Mend</b> restores life. &nbsp;✦ <b>Surge</b> draws cards and sparks. Chain two fire cards for <b>Kindle +2</b>.</p>
+    <p class="tagline">Fire against frost. 18 cards · 4 suits · burn, pierce &amp; Kindle combos — one survivor.</p>
+    <div id="showcase"></div>
+    <div class="chips">
+      <span>🔥 Kindle chain +2</span><span>♨️ Burn stacks tick</span><span>☄️ Pierce ignores shield</span>
+      <span>❄ She telegraphs every move</span><span>✦ 3 sparks a turn</span><span>🏆 Legendary finishers</span>
     </div>
-    <button id="start-btn" class="big-btn">Begin the Duel</button>
-    <p class="hint">Mouse: click a card to play it · Keys 1–5 play cards · Space ends turn</p>
+    <button id="start-btn" class="big-btn">⚔ Begin the Duel</button>
+    <p class="hint">Click a card to play it · Keys 1–5 · Space ends turn · Guard before her heavy hits!</p>
   </section>
 
   <section id="table-screen" class="screen hidden">
     <header id="hud">
       <div class="fighter" id="foe-hud">
-        <div class="avatar foe-avatar">❄</div>
+        <div class="avatar foe-avatar">🧙‍♀️</div>
         <div>
-          <div class="name">Frost Warden</div>
+          <div class="name">❄ Frost Warden <span class="lvl">BOSS</span></div>
           <div class="hpbar"><div id="foe-hp-fill"></div><span id="foe-hp-text"></span></div>
           <div class="shield" id="foe-shield"></div>
         </div>
@@ -31,19 +34,23 @@
       <div id="turn-banner">Your turn</div>
       <div class="fighter" id="hero-hud">
         <div>
-          <div class="name">Ember Knight</div>
+          <div class="name">Ember Knight 🔥</div>
           <div class="hpbar"><div id="hero-hp-fill"></div><span id="hero-hp-text"></span></div>
           <div class="shield" id="hero-shield"></div>
         </div>
-        <div class="avatar hero-avatar">🔥</div>
+        <div class="avatar hero-avatar">🛡</div>
       </div>
     </header>
 
     <div id="foe-hand" class="hand foe"></div>
     <div id="arena">
-      <div id="intent"></div>
-      <div id="played-zone"></div>
-      <div id="log"></div>
+      <div class="arena-side foe-side"><div class="portrait">🧙‍♀️</div><div class="arena-name">FROST<br>WARDEN</div></div>
+      <div id="arena-mid">
+        <div id="intent"></div>
+        <div id="played-zone"></div>
+        <div id="log"></div>
+      </div>
+      <div class="arena-side hero-side"><div class="portrait">⚔️</div><div class="arena-name">EMBER<br>KNIGHT</div></div>
     </div>
     <div id="hero-hand" class="hand hero"></div>
 
@@ -55,10 +62,11 @@
   </section>
 
   <section id="end-screen" class="screen hidden">
+    <div id="end-icon">🏆</div>
     <h1 id="end-title">Victory</h1>
     <p id="end-text"></p>
     <div id="end-stats"></div>
-    <button id="again-btn" class="big-btn">Duel Again</button>
+    <button id="again-btn" class="big-btn">⚔ Duel Again</button>
   </section>
 </div>
 <script type="module" src="src/main.js"></script>
